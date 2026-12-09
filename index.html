@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVER 맞춤 교육 제안서 · 위켄즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+/* ===== 템플릿 설정: 고객사마다 이 값만 바꾼다 ===== */
+:root{
+  --brand:#03C75A;            /* 고객사 브랜드 색 — research/site.md (NAVER Green) */
+  /* 아래는 --brand에서 파생되거나 중립색이라 바꾸지 않는다 */
+  --ink:#1A1D24; --sub:#5F6570; --line:#E3E6EA; --paper:#FFFFFF; --soft:#F4F6F7;
+  --brand-soft:color-mix(in srgb,var(--brand) 10%,white);
+  --s:1;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#2A2D33;font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:calc(32px*var(--s));padding:calc(32px*var(--s)) 0}
+.frame{width:calc(1920px*var(--s));height:calc(1080px*var(--s));overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+.slide{width:1920px;height:1080px;transform:scale(var(--s));transform-origin:top left;background:var(--paper);position:relative;overflow:hidden;padding:120px 140px 0}
+
+/* 공통 요소 */
+.eyebrow{font-size:24px;font-weight:700;letter-spacing:.12em;color:var(--brand);text-transform:uppercase}
+h1{font-size:96px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:64px;font-weight:800;line-height:1.2;letter-spacing:-.02em;margin-top:18px}
+.lead{font-size:30px;line-height:1.6;color:var(--sub);margin-top:28px;max-width:1300px}
+.foot{position:absolute;left:140px;right:140px;bottom:44px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:16px;color:var(--sub);border-top:1px solid var(--line);padding-top:16px}
+.foot .src{max-width:1400px;line-height:1.5}
+.foot .pg{font-weight:700;color:var(--ink);white-space:nowrap}
+.tbd{display:inline-block;background:#FFF4D6;color:#8A5A00;border:2px dashed #E0A800;border-radius:8px;padding:2px 12px;font-weight:700;font-size:.85em;white-space:nowrap}
+.bar{position:absolute;left:0;top:0;width:100%;height:12px;background:var(--brand)}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;margin-top:48px;font-size:28px}
+th,td{text-align:left;padding:22px 28px;border-bottom:1px solid var(--line);vertical-align:top}
+th{width:340px;color:var(--sub);font-weight:600;background:var(--soft)}
+thead th{background:var(--ink);color:#fff;width:auto}
+td.num{font-variant-numeric:tabular-nums;font-weight:700}
+
+/* 카드 */
+.grid{display:grid;gap:28px;margin-top:56px}
+.g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--soft);border-radius:20px;padding:40px 40px 44px;border-top:8px solid var(--brand)}
+.card h3{font-size:34px;font-weight:800;margin-bottom:14px}
+.card p{font-size:24px;line-height:1.6;color:var(--sub)}
+.stat{font-size:60px;white-space:nowrap;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.stat small{font-size:32px;font-weight:700;margin-left:6px}
+.stat-label{font-size:24px;color:var(--sub);margin-top:6px}
+
+/* 이미지 슬롯: 파일이 없으면 자리 표시로 바뀐다 */
+.img{background:var(--soft);position:relative;overflow:hidden}
+.img img{width:100%;height:100%;object-fit:cover;display:block}
+.img.missing img{display:none}
+.img.missing::after{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:24px;font-weight:600;color:var(--sub);border:3px dashed #C9CED6;background:repeating-linear-gradient(45deg,var(--soft) 0 24px,#EEF0F2 24px 48px);white-space:pre-line}
+
+/* 표지 · 마무리 */
+.cover{padding:0}
+.cover .img{position:absolute;inset:0}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 42%,rgba(255,255,255,0) 72%)}
+.cover.dark{background:#111}
+.cover.dark .shade{background:linear-gradient(90deg,rgba(10,12,14,.92) 0%,rgba(10,12,14,.78) 38%,rgba(10,12,14,.15) 70%,rgba(10,12,14,0) 100%)}
+.cover.dark h1,.cover.dark .logos .x{color:#fff}
+.cover.dark .meta{color:rgba(255,255,255,.75)}
+.cover .content{position:relative;padding:120px 140px;height:100%;display:flex;flex-direction:column}
+.logos{display:flex;align-items:center;gap:36px}
+.logos img{height:44px;width:auto}
+.logos .x{font-size:32px;color:var(--sub);font-weight:300}
+.cover h1{margin-top:auto}
+.cover .meta{margin-top:56px;font-size:26px;color:var(--sub);line-height:1.7}
+
+.split{display:grid;grid-template-columns:1fr 600px;gap:80px;height:100%}
+.split .img{height:1080px;margin:-120px -140px 0 0}
+.toc{list-style:none;margin-top:56px;counter-reset:t}
+.toc li{font-size:36px;font-weight:700;padding:22px 0;border-bottom:1px solid var(--line);display:flex;gap:32px;counter-increment:t}
+.toc li::before{content:counter(t,decimal-leading-zero);color:var(--brand);font-weight:800;width:60px}
+.formula{margin-top:36px;background:var(--ink);color:#fff;border-radius:16px;padding:32px 40px;font-size:28px;line-height:1.8}
+.formula b{color:var(--brand)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:48px}
+.scope div{border-radius:20px;padding:40px;font-size:28px;min-height:280px}
+.scope .yes{background:var(--brand-soft)} .scope .no{background:var(--soft)}
+.scope h3{font-size:32px;margin-bottom:20px}
+
+/* ===== 인쇄 / PDF ===== */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  :root{--s:1 !important}
+  html,body{background:#fff}
+  .deck{display:block;padding:0;gap:0}
+  .frame{width:1920px;height:1080px;box-shadow:none;break-after:page;page-break-after:always}
+  .frame:last-child{break-after:auto;page-break-after:auto}
+  .slide{transform:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .img.missing::after{border-color:#ddd}
+}
+</style>
+</head>
+<body>
+<main class="deck">
+
+<!-- 01 표지 -->
+<div class="frame"><section class="slide cover dark">
+  <div class="img" data-label="ai_cover.jpg · AI 이미지 생성 전&#10;(1536×1024 · 표지)"><img src="assets/ai_cover.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="logos">
+      <img src="assets/naver_logo_white.png" alt="NAVER">
+      <span class="x">×</span>
+      <img src="assets/weekends_logo_white.png" alt="Weekends">
+    </div>
+    <div class="eyebrow" style="margin-top:auto">Proposal</div>
+    <h1 style="margin-top:20px">NAVER 맞춤<br>교육 제안서</h1>
+    <div class="meta">
+      교육 주제 <span class="tbd">[확인 필요]</span><br>
+      제안 주식회사 위켄즈 · 2026. 12.
+    </div>
+  </div>
+</section></div>
+
+<!-- 02 목차 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">Contents</div>
+  <h2>목차</h2>
+  <ol class="toc">
+    <li>NAVER 이해</li>
+    <li>요청 내용 정리</li>
+    <li>과정안</li>
+    <li>비용 · 결제 조건</li>
+    <li>교육 범위</li>
+    <li>제안사 소개</li>
+  </ol>
+  <div class="foot"><span class="src">주식회사 위켄즈</span><span class="pg">02</span></div>
+</section></div>
+
+<!-- 03 고객사 이해 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">01 · About NAVER</div>
+  <h2>사용자라는 나침반을 따라<br>변함없이 변화를 만드는 사람들, Navigators</h2>
+  <p class="lead">네이버는 서비스, 기술, 지속가능성, 파트너십을 통해 사람과 기술을 연결합니다.</p>
+  <div class="grid g4">
+    <div class="card"><div class="stat">1999<small>년 6월</small></div><div class="stat-label">설립</div></div>
+    <div class="card"><div class="stat">10조 7,377<small>억 원</small></div><div class="stat-label">매출액 (2024년 기준)</div></div>
+    <div class="card"><div class="stat">4,535<small>명</small></div><div class="stat-label">전체 인력 (본사 · 2024년 기준)</div></div>
+    <div class="card"><div class="stat" style="font-size:36px;line-height:1.35;padding-top:4px;white-space:normal">성남시 분당구<br>정자일로 95</div><div class="stat-label">본사</div></div>
+  </div>
+  <div class="foot"><span class="src">출처: navercorp.com/main · navercorp.com/company/about (수집 2026-12-09)</span><span class="pg">03</span></div>
+</section></div>
+
+<!-- 04 사업 · 서비스 -->
+<div class="frame"><section class="slide">
+  <div class="split">
+    <div>
+      <div class="eyebrow">01 · Business</div>
+      <h2>검색에서 탐색으로,<br>On-Service AI</h2>
+      <p class="lead" style="font-size:26px">주요 사업: 검색, AI, 온라인 광고, 커머스, 콘텐츠, 클라우드, 핀테크</p>
+      <div class="grid g2" style="gap:22px;margin-top:40px">
+        <div class="card" style="padding:30px 32px"><h3 style="font-size:28px">AI 브리핑 · 검색</h3><p style="font-size:21px">검색 기술과 AI 기술로 필요한 곳에 콘텐츠와 서비스를 연결</p></div>
+        <div class="card" style="padding:30px 32px"><h3 style="font-size:28px">ADVoost · 광고</h3><p style="font-size:21px">입찰 · 예산 · 지면 · 타겟팅 · 소재를 AI로 자동화</p></div>
+        <div class="card" style="padding:30px 32px"><h3 style="font-size:28px">AI 쇼핑 가이드 · 커머스</h3><p style="font-size:21px">쇼핑 이력과 관심사로 개인 맞춤 상품 추천</p></div>
+        <div class="card" style="padding:30px 32px"><h3 style="font-size:28px">HyperCLOVA X · 기술</h3><p style="font-size:21px">네이버 자체 기술력 기반의 초대규모 AI</p></div>
+      </div>
+    </div>
+    <div class="img" data-label="ai_about.jpg · AI 이미지 생성 전&#10;(1024×1536 · 소개)"><img src="assets/ai_about.jpg" alt=""></div>
+  </div>
+  <div class="foot" style="right:800px"><span class="src">출처: navercorp.com/company/about · navercorp.com/service/featuredServices (수집 2026-12-09)</span><span class="pg">04</span></div>
+</section></div>
+
+<!-- 05 요청 요약 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">02 · Request</div>
+  <h2>요청 내용 정리</h2>
+  <table>
+    <tr><th>대상</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>인원</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>일정</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>시간</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>장소</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>희망 내용</th><td><span class="tbd">[확인 필요]</span></td></tr>
+  </table>
+  <div class="foot"><span class="src">출처: 의뢰 메일 (기획안.md) — 미수령</span><span class="pg">05</span></div>
+</section></div>
+
+<!-- 06 과정안 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">03 · Program</div>
+  <h2>과정안 2가지</h2>
+  <div class="grid g2">
+    <div class="card"><h3>A안 · <span class="tbd">[확인 필요]</span> 시간</h3>
+      <table style="margin-top:20px;font-size:24px"><thead><tr><th style="width:220px">시간</th><th>내용</th></tr></thead>
+      <tr><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr>
+      <tr><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr>
+      <tr><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr></table></div>
+    <div class="card"><h3>B안 · <span class="tbd">[확인 필요]</span> 시간</h3>
+      <table style="margin-top:20px;font-size:24px"><thead><tr><th style="width:220px">시간</th><th>내용</th></tr></thead>
+      <tr><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr>
+      <tr><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr>
+      <tr><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td></tr></table></div>
+  </div>
+  <div class="foot"><span class="src">출처: 기획안.md — 미작성</span><span class="pg">06</span></div>
+</section></div>
+
+<!-- 07 비용 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">04 · Cost</div>
+  <h2>비용</h2>
+  <table>
+    <thead><tr><th>구분</th><th>단가</th><th>단위</th><th>수량</th><th>금액</th></tr></thead>
+    <tr><td>원데이 / 다회차</td><td class="num"><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td><td class="num"><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><td>보조강사</td><td class="num"><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td><td class="num"><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><td>출장비</td><td class="num"><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td><td><span class="tbd">[확인 필요]</span></td><td class="num"><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><td><b>합계</b> (부가세 <span class="tbd">[확인 필요]</span>)</td><td></td><td></td><td></td><td class="num"><span class="tbd">[확인 필요]</span></td></tr>
+  </table>
+  <div class="formula">계산식 &nbsp; <b>교육비</b> = 단가 × 회차 &nbsp;+&nbsp; <b>보조강사비</b> = 보조강사 단가 × 인원 기준에 따른 보조강사 수 &nbsp;+&nbsp; <b>출장비</b></div>
+  <div class="foot"><span class="src">출처: 회사정보_및_운영정책.md 2장 단가 · 3장 인원 기준 (2026-12-09 기준)</span><span class="pg">07</span></div>
+</section></div>
+
+<!-- 08 결제 조건 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">04 · Payment</div>
+  <h2>결제 조건</h2>
+  <table>
+    <tr><th>계약금</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>잔금</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>세금계산서</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>입금 계좌</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>견적 유효기간</th><td><span class="tbd">[확인 필요]</span></td></tr>
+    <tr><th>취소 · 일정 변경</th><td><span class="tbd">[확인 필요]</span></td></tr>
+  </table>
+  <div class="foot"><span class="src">출처: 회사정보_및_운영정책.md 1장 · 2장 · 4장 (2026-12-09 기준)</span><span class="pg">08</span></div>
+</section></div>
+
+<!-- 09 교육 범위 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">05 · Scope</div>
+  <h2>교육 범위</h2>
+  <div class="scope">
+    <div class="yes"><h3>하는 것</h3><span class="tbd">[확인 필요]</span></div>
+    <div class="no"><h3>하지 않는 것</h3><span class="tbd">[확인 필요]</span></div>
+  </div>
+  <p class="lead" style="font-size:24px">강사 1명당 최대 인원 <span class="tbd">[확인 필요]</span> · 보조강사 투입 기준 <span class="tbd">[확인 필요]</span></p>
+  <div class="foot"><span class="src">출처: 회사정보_및_운영정책.md 3장 · 5장 (2026-12-09 기준)</span><span class="pg">09</span></div>
+</section></div>
+
+<!-- 10 제안사 소개 -->
+<div class="frame"><section class="slide">
+  <div class="bar"></div>
+  <div class="eyebrow">06 · About Us</div>
+  <h2>주식회사 위켄즈</h2>
+  <table>
+    <tr><th>법인명</th><td>주식회사 위켄즈 (Weekends Inc.)</td></tr>
+    <tr><th>대표</th><td>양충원</td></tr>
+    <tr><th>사업자등록번호</th><td class="num">736-86-02493</td></tr>
+    <tr><th>주소</th><td>서울 성동구 연무장길 76, 성수AK밸리 903, 904호</td></tr>
+    <tr><th>연락처</th><td>070-7672-0701 · info@weekends.co.kr · weekends.co.kr</td></tr>
+  </table>
+  <div class="foot"><span class="src">출처: 회사정보_및_운영정책.md 1장</span><span class="pg">10</span></div>
+</section></div>
+
+<!-- 11 마무리 -->
+<div class="frame"><section class="slide cover dark">
+  <div class="img" data-label="ai_closing.jpg · AI 이미지 생성 전&#10;(1536×1024 · 마무리)"><img src="assets/ai_closing.jpg" alt=""></div>
+  <div class="shade"></div>
+  <div class="content">
+    <div class="logos"><img src="assets/weekends_logo_white.png" alt="Weekends"></div>
+    <div class="eyebrow" style="margin-top:auto">Thank you</div>
+    <h1 style="margin-top:20px">감사합니다</h1>
+    <div class="meta">문의 070-7672-0701 · info@weekends.co.kr</div>
+  </div>
+</section></div>
+
+</main>
+<script>
+// 화면 너비에 맞춰 1920×1080 장표를 축소해 보여 준다 (인쇄 때는 원래 크기)
+function fit(){const s=Math.min(1,(innerWidth-48)/1920);document.documentElement.style.setProperty('--s',s)}
+addEventListener('resize',fit);fit();
+addEventListener('beforeprint',()=>document.documentElement.style.setProperty('--s',1));
+addEventListener('afterprint',fit);
+// 이미지 파일이 아직 없으면 자리 표시로 바꾼다
+document.querySelectorAll('.img img').forEach(i=>{const m=()=>i.parentElement.classList.add('missing');i.addEventListener('error',m);if(i.complete&&!i.naturalWidth)m()});
+</script>
+</body>
+</html>
